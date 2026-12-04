@@ -222,8 +222,8 @@ def main():
         log(f'data912 {panel}: {len(byma[panel])} símbolos')
     fondos = fci_all() if any(p['clase'] == 'FCI' for p in pos.values()) else []
     alias = {}
-    ap = os.path.join(ROOT, 'data', 'fci_alias.json')
-    if os.path.exists(ap):
+    ap = next((x for x in (os.path.join(ROOT, 'data', 'fci_alias.json'), os.path.join(os.path.dirname(__file__), 'fci_alias.json')) if os.path.exists(x)), None)
+    if ap:
         alias = {norm(k): v for k, v in json.load(open(ap, encoding='utf-8')).items()}
     cripto = try_('coingecko', lambda: coingecko([t for t, p in pos.items() if p['clase'] == 'Cripto']), {}) or {}
 

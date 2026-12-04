@@ -23,7 +23,7 @@ AR = datetime.timezone(datetime.timedelta(hours=-3))
 NOW = datetime.datetime.now(AR)
 HOY = NOW.date().isoformat()
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW_PATH = os.path.join(HERE, '..', 'data', 'radar_raw.json')
+RAW_PATH = next((p for p in (os.path.join(HERE, '..', 'data', 'radar_raw.json'), os.path.join(HERE, 'radar_raw.json')) if os.path.exists(p)), os.path.join(HERE, 'radar_raw.json'))
 log = lambda *a: print(*a, flush=True)  # noqa: E731
 
 
