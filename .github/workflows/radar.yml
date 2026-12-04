@@ -4,7 +4,7 @@ on:
     - cron: '50 21 * * *'
   push:
     branches: [main]
-    paths: ['data/radar_raw.json']
+    paths: ['radar_raw.json']
   workflow_dispatch:
 concurrency: { group: datos, cancel-in-progress: false }
 jobs:
