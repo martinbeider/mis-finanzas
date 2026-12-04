@@ -1,0 +1,23 @@
+name: Alarmas por mail
+on:
+  schedule:
+    - cron: '15 15 * * *'
+    - cron: '15 22 * * *'
+  workflow_dispatch:
+concurrency: { group: datos, cancel-in-progress: false }
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Revisar alarmas y mandar mails
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MF_APP_URL: https://martinbeider.github.io/mis-finanzas/
+        run: python3 scripts/alertas_run.py
