@@ -1,0 +1,24 @@
+name: Precios diarios
+on:
+  schedule:
+    - cron: '23 21 * * 1-5'   # 18:23 hora Argentina, días hábiles
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo mostrar (no guarda nada)'
+        type: boolean
+        default: false
+concurrency: { group: datos, cancel-in-progress: false }
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Bajar precios y guardarlos
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/precios.py ${{ inputs.prueba && '--dry' || '' }}
