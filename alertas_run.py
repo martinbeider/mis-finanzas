@@ -48,7 +48,7 @@ def main():
         radar = sb.user_get(owner, 'radar/actual')
         if not radar:
             log(f'  {owner[:8]}: sin radar todavía'); continue
-        nombre = ((sb.user_get(owner, 'config/main') or {}).get('nombre') or '')
+        nombre = ((sb.user_get(owner, 'perfil/main') or {}).get('nombre') or (sb.user_get(owner, 'config/main') or {}).get('nombre') or '')
         with tempfile.TemporaryDirectory() as d:
             ad = os.path.join(d, 'alertas'); os.makedirs(ad)
             for i, a in alertas.items():
